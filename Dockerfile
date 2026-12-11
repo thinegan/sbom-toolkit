@@ -11,12 +11,14 @@ RUN apk add --no-cache \
     coreutils
 
 RUN test -n "$SYFT_VERSION" && \
+    VERSION="v${SYFT_VERSION#v}" && \
     curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh \
-    | sh -s -- -b /usr/local/bin "$SYFT_VERSION"
+    | sh -s -- -b /usr/local/bin "$VERSION"
 
 RUN test -n "$GRYPE_VERSION" && \
+    VERSION="v${GRYPE_VERSION#v}" && \
     curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh \
-    | sh -s -- -b /usr/local/bin "$GRYPE_VERSION"
+    | sh -s -- -b /usr/local/bin "$VERSION"
 
 RUN syft version && grype version
 
